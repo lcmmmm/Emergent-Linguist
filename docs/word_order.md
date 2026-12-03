@@ -57,11 +57,16 @@ Word order runs after the passive rewrite, so the new active sentence gets SOV. 
 
 ## Checking the output
 
-Run `sample_sentence_transformation.ipynb` top to bottom. Besides Joe's cells, it has two cells for word order:
-- **word order only:** runs `apply_word_order` on one sentence, without the other steps
-- **side by side:** prints each sentence in `sentences.txt` next to its transformed version, to check each rule
+Run the word order step on its own, without the other steps:
 
-The notebook also writes `transformed_sentences.txt`.
+```python
+from conlang_transformation_functions import build_token_records, apply_word_order, render_sentence, nlp
+
+records = build_token_records(nlp("The old man who owns the dog sat on the bench."))
+print(render_sentence(apply_word_order(records)))
+```
+
+`translate_passage(text, seed=0)` runs the full pipeline.
 
 ## Known spaCy (en_core_web_sm) parse errors
 

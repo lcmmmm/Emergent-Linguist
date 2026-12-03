@@ -1,3 +1,16 @@
-__pycache__/
-.DS_Store
+# Secrets
 .env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv.nosync/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

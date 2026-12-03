@@ -68,10 +68,13 @@ Morphology runs last because the other steps read English words. Word order need
 
 ## Checking the output
 
-Run `sample_sentence_transformation.ipynb` top to bottom. It has a **morphology only** cell that runs `apply_morphology` on one sentence without the other steps. The side-by-side cell shows the full pipeline.
+Run the morphology step on its own, without the other steps:
 
-`evan_playground.py` prints the first 15 sentences both ways, with morphology on English word order and through the full pipeline:
+```python
+from conlang_transformation_functions import build_token_records, apply_morphology, render_sentence, nlp
 
+records = build_token_records(nlp("The old man has a lamp."))
+print(render_sentence(apply_morphology(records)))
 ```
-.venv/bin/python evan_playground.py
-```
+
+`translate_passage(text, seed=0)` runs the full pipeline.

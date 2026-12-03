@@ -1,0 +1,16 @@
+# Pipeline
+spacy>=3.8,<3.9
+lemminflect
+
+# Experiments
+requests
+
+# Scoring, figures and validation
+numpy
+matplotlib
+sentence-transformers   # only for the "meaning" metric
+
+# ConLangTests.ipynb (building lemma lists, similarity checks)
+datasets
+tqdm
+seaborn
